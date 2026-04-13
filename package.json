@@ -1,0 +1,20 @@
+{
+  "name": "pocket-codex",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remote Codex control for Windows and Android with a viral landing page and local-first bridge.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:host": "npm --workspace @pocket-codex/host run dev",
+    "dev:site": "npm --workspace @pocket-codex/site run dev",
+    "dev:mobile": "npm --workspace @pocket-codex/mobile run dev",
+    "build": "npm --workspace @pocket-codex/protocol run build && npm --workspace @pocket-codex/host run build && npm --workspace @pocket-codex/site run build",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

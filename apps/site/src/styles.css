@@ -1,0 +1,254 @@
+:root {
+  --bg: #f5f0e8;
+  --ink: #0f1720;
+  --muted: #51606e;
+  --accent: #ff5a36;
+  --accent-dark: #bf3615;
+  --card: rgba(255, 255, 255, 0.78);
+  --line: rgba(15, 23, 32, 0.12);
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(255, 90, 54, 0.2), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.18), transparent 26%),
+    var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page-shell {
+  width: min(1180px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 24px 0 72px;
+}
+
+.hero {
+  min-height: 88vh;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.eyebrow,
+.section-heading span {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  color: var(--accent-dark);
+}
+
+.hero h1,
+.section-heading h2 {
+  font-size: clamp(2.7rem, 6vw, 5.3rem);
+  line-height: 0.96;
+  margin: 12px 0;
+}
+
+.hero p,
+.feature-card p,
+.launch-card p {
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.hero-actions,
+.button-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 22px 0 16px;
+}
+
+.primary-button,
+.secondary-button,
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.primary-button,
+button {
+  color: white;
+  background: linear-gradient(135deg, var(--accent), #ff8a5b);
+  box-shadow: 0 18px 50px rgba(255, 90, 54, 0.28);
+}
+
+.secondary-button,
+button.secondary,
+button.ghost {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--line);
+}
+
+.keyword-strip {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.hero-visual {
+  position: relative;
+  min-height: 620px;
+}
+
+.terminal-card,
+.phone-card,
+.feature-card,
+.control-card,
+.launch-card {
+  border: 1px solid var(--line);
+  background: var(--card);
+  backdrop-filter: blur(18px);
+  border-radius: 28px;
+  box-shadow: 0 25px 70px rgba(15, 23, 32, 0.09);
+}
+
+.terminal-card {
+  position: absolute;
+  inset: 12% 26% auto 0;
+  padding: 24px;
+  font-family: "IBM Plex Mono", monospace;
+  line-height: 1.8;
+  font-size: 0.93rem;
+}
+
+.phone-card {
+  position: absolute;
+  right: 0;
+  top: 3%;
+  width: 300px;
+  padding: 14px;
+}
+
+.phone-notch {
+  width: 88px;
+  height: 20px;
+  border-radius: 999px;
+  margin: 0 auto 12px;
+  background: #0f1720;
+}
+
+.phone-screen {
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.status-pill {
+  width: fit-content;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: rgba(255, 90, 54, 0.14);
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.feature-grid,
+.launch-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 32px 0 72px;
+}
+
+.feature-card,
+.launch-card,
+.control-card {
+  padding: 24px;
+}
+
+.bridge-console,
+.launch-plan {
+  margin-top: 56px;
+}
+
+.console-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 18px;
+  padding: 14px 16px;
+  font: inherit;
+}
+
+.socket-state {
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.thread-list,
+.activity-list {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+  margin: 14px 0 0;
+}
+
+.thread-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 12px 14px;
+}
+
+code {
+  background: rgba(15, 23, 32, 0.06);
+  padding: 3px 6px;
+  border-radius: 8px;
+}
+
+@media (max-width: 960px) {
+  .hero,
+  .feature-grid,
+  .launch-columns,
+  .console-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    min-height: 520px;
+  }
+
+  .terminal-card {
+    inset: 0 0 auto 0;
+  }
+
+  .phone-card {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: min(320px, 100%);
+    margin: 280px auto 0;
+  }
+}

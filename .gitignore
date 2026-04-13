@@ -1,0 +1,14 @@
+node_modules
+dist
+.expo
+.turbo
+.pocket-codex
+.DS_Store
+coverage
+*.log
+apps/host/.pocket-codex
+apps/site/dist
+apps/mobile/dist
+apps/mobile/android
+apps/mobile/ios
+assets/codex-app-server-schema
