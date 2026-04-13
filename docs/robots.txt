@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arigitshub.github.io/pocket-codex/sitemap.xml

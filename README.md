@@ -37,10 +37,10 @@ Build and deploy the landing site for free with either GitHub Pages or Surge:
 
 ```bash
 npm --workspace @pocket-codex/site run build
-surge ./apps/site/dist pocket-codex.surge.sh
+surge ./docs pocket-codex.surge.sh
 ```
 
-The repo already includes `.github/workflows/deploy-site.yml` so GitHub Pages can publish automatically from `main`.
+The default GitHub Pages path for this repo is branch-based publishing from `main` using `/docs`, which avoids GitHub Actions entirely.
 
 ## SEO wedge
 
